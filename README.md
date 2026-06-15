@@ -55,3 +55,66 @@ The game interaction is completely driven via text commands in the terminal inte
 At the start of your turn, the game will prompt you to select a coordinate:
 ```text
 Please select a unit:
+
+```
+
+* **How to respond:** Enter the Row and Column indices separated by a space (e.g., `2 3` to select the unit at Row 2, Column 3).
+* **Errors:** * If the cell is empty: `No unit at (R, C)!`
+* If you select an enemy: `Unit at (R, C) is an enemy!`
+* If the unit has already acted this turn: `Unit at (R, C) is not actable!`
+
+
+
+### Step 2: Choosing an Action
+
+Once a valid unit is selected, you will be presented with an action list:
+
+```text
+1.Move 2.Attack 3.Skip
+Select your action:
+
+```
+
+* **How to respond:** Type `1`, `2`, or `3` depending on your strategy.
+* **Errors:** Entering any other value will trigger: `Invalid action!`
+
+#### Option 1: Executing a Move Command
+
+If you select `1.Move`, the map will refresh, highlighting all reachable tiles with a dot (`.`).
+
+```text
+Please enter your destination:
+
+```
+
+* **How to respond:** Input the target coordinates (e.g., `2 5`).
+* **Errors:** If you choose a tile beyond the unit's range or an impassable tile, the system alerts: `Not a valid destination`
+
+#### Option 2: Executing an Attack Command
+
+If you select `2.Attack`, the map highlights valid target zones with an asterisk (`*`).
+
+```text
+Please enter your target:
+
+```
+
+* **How to respond:** Input the coordinate of the tile you wish to attack (e.g., `3 5`).
+* **Errors:** If the targeted tile is outside the attack range criteria: `Not a valid target`
+
+#### Option 3: Skipping Actions
+
+If you select `3.Skip`, the chosen unit forfeits its remaining movement/attack capabilities for the current turn cycle.
+
+### Step 3: Concluding Your Phase
+
+When you have finished commanding your units, or if you wish to pass the turn early, the console will query:
+
+```text
+End this turn (y,n)?
+
+```
+
+* **How to respond:** Type `y` to hand over control to the enemy AI, or `n` to continue commanding available units.
+* **Auto-Pass:** If all your units run out of actions, the phase terminates automatically, printing: `No more actable units.`
+
